@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0a1a3c">
+<meta name="description" content="Bigication — Class 12 Hindi (Digant 2) aur English (Rainbow 2) board practice app">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/favicon-64.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bigication">
+<title>Bigication — Class 12</title>
+<style>
+  :root{
+    --bg:#eef2f9; --card:#ffffff; --ink:#0c1626; --ink2:#6b7690; --ink3:#98a2b8;
+    --line:#e2e8f3; --accent:#1668e3; --accent-d:#0b3f9e;
+    --shadow:0 4px 16px rgba(12,22,38,.06); --shadow-lg:0 14px 34px rgba(12,22,38,.12);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;margin:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Devanagari",Arial,sans-serif;
+    overscroll-behavior:none; -webkit-user-select:none; user-select:none;
+    -webkit-font-smoothing:antialiased;
+  }
+  button{font:inherit;color:inherit;border:0;background:none}
+
+  /* ---------- splash ---------- */
+  #splash{position:fixed;inset:0;z-index:100;background:#040b1c;overflow:hidden;cursor:pointer;
+    display:flex;align-items:center;justify-content:center}
+  #splash video,#splash .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  #splash .poster{background:#040b1c url("media/splash.jpg") center/cover no-repeat}
+  #splash .skip{position:absolute;right:14px;bottom:calc(22px + env(safe-area-inset-bottom));z-index:3;
+    border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#eaf2ff;
+    font-size:12.5px;font-weight:700;letter-spacing:.6px;padding:8px 16px;border-radius:999px;
+    backdrop-filter:blur(6px);opacity:0;animation:fadeIn .5s ease 1.2s forwards}
+  @keyframes fadeIn{to{opacity:1}}
+  #splash.out{animation:splashOut .45s ease forwards}
+  @keyframes splashOut{to{opacity:0;visibility:hidden}}
+
+  /* ---------- home ---------- */
+  #home{display:none;flex-direction:column;min-height:100%;padding-bottom:28px}
+  #home.on{display:flex}
+  .rise{animation:rise .5s cubic-bezier(.22,1,.36,1) both}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  .top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:10px;
+    padding:11px 16px;padding-top:max(11px,env(safe-area-inset-top));
+    background:rgba(238,242,249,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .top .mark{width:36px;height:36px;flex:0 0 36px;border-radius:11px;overflow:hidden;
+    box-shadow:0 4px 12px rgba(22,104,227,.26)}
+  .top .mark img{width:100%;height:100%;display:block}
+  .top .ttl{flex:1;min-width:0}
+  .top .ttl b{display:block;font-size:16px;font-weight:800;line-height:1.15;letter-spacing:.2px}
+  .top .ttl span{font-size:9.5px;color:var(--ink3);letter-spacing:.9px;text-transform:uppercase;font-weight:700}
+  .switch{display:flex;background:#dfe7f4;border-radius:12px;padding:3px;gap:2px}
+  .switch button{padding:7px 12px;border-radius:9px;font-size:12.5px;font-weight:800;color:#5b6478;
+    cursor:pointer;transition:background .18s,color .18s,box-shadow .18s}
+  .switch button.on{background:#fff;color:var(--accent);box-shadow:0 2px 8px rgba(12,22,38,.12)}
+
+  /* hero */
+  .hero{margin:14px 16px 0;padding:20px 18px 18px;border-radius:22px;color:#fff;position:relative;overflow:hidden;
+    background:linear-gradient(140deg,#1b6fe8 0%,#0f47ad 55%,#0a2f78 100%);
+    box-shadow:0 16px 34px rgba(15,71,173,.32)}
+  .hero:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,255,255,.22),rgba(255,255,255,0) 70%);
+    top:-90px;right:-60px}
+  .hero .hi{position:relative;font-size:12px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;opacity:.85}
+  .hero h1{position:relative;margin:6px 0 4px;font-size:21px;font-weight:800;line-height:1.3}
+  .hero .meta{position:relative;font-size:12px;opacity:.86;margin-bottom:16px}
+  .cta{position:relative;display:flex;align-items:center;justify-content:center;gap:9px;width:100%;
+    background:#fff;color:#0f47ad;border-radius:14px;padding:14px;font-size:15px;font-weight:800;
+    box-shadow:0 8px 20px rgba(3,18,48,.24);cursor:pointer;transition:transform .14s}
+  .cta:active{transform:scale(.98)}
+  .cta svg{width:17px;height:17px;fill:currentColor}
+
+  /* sections */
+  .sec{padding:20px 16px 0}
+  .sec h2{margin:0 0 10px 2px;font-size:12px;font-weight:800;letter-spacing:1.1px;
+    text-transform:uppercase;color:var(--ink3)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .tile{display:flex;flex-direction:column;gap:8px;text-align:left;background:var(--card);
+    border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--shadow);
+    cursor:pointer;transition:transform .16s,box-shadow .16s}
+  .tile:active{transform:scale(.965);box-shadow:0 2px 8px rgba(12,22,38,.08)}
+  .tile .ic{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+    background:#eaf1ff;color:var(--accent)}
+  .tile .ic svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;
+    stroke-linecap:round;stroke-linejoin:round}
+  .tile .nm{display:block;font-size:13.5px;font-weight:800;line-height:1.3}
+  .tile .sb{display:block;font-size:10.5px;color:var(--ink2);line-height:1.35;margin-top:-2px}
+
+  .foot{text-align:center;font-size:10.5px;color:#a6aec0;padding:26px 16px 4px;line-height:1.7}
+  .install{margin:16px 16px 0;display:none;width:calc(100% - 32px);border:1px dashed var(--accent);
+    background:#e8f0ff;color:var(--accent);border-radius:14px;padding:12px;font-size:13px;font-weight:800;cursor:pointer}
+  .install.on{display:block}
+
+  /* ---------- sheet ---------- */
+  #sheet{position:fixed;inset:0;z-index:80;display:none;align-items:flex-end;
+    background:rgba(8,15,30,.45);backdrop-filter:blur(2px)}
+  #sheet.on{display:flex}
+  .sheet-card{width:100%;max-height:82vh;background:var(--card);border-radius:24px 24px 0 0;
+    padding:10px 16px calc(20px + env(safe-area-inset-bottom));overflow-y:auto;
+    animation:up .28s cubic-bezier(.22,1,.36,1) both}
+  @keyframes up{from{transform:translateY(100%)}to{transform:none}}
+  .grab{width:42px;height:4px;border-radius:99px;background:#dbe2ee;margin:4px auto 14px}
+  .sh-t{font-size:17px;font-weight:800;margin:0 0 3px}
+  .sh-s{font-size:12px;color:var(--ink2);margin:0 0 16px}
+  .opt{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:#f7f9fd;
+    border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;cursor:pointer}
+  .opt:active{transform:scale(.99)}
+  .opt .oi{width:42px;height:42px;flex:0 0 42px;border-radius:13px;background:#e8f0ff;color:var(--accent);
+    display:flex;align-items:center;justify-content:center}
+  .opt .oi svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;
+    stroke-linecap:round;stroke-linejoin:round}
+  .opt b{display:block;font-size:14px;font-weight:800}
+  .opt i{display:block;font-style:normal;font-size:11.5px;color:var(--ink2);margin-top:2px}
+  .chrow{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:12px 4px;
+    border-bottom:1px solid var(--line);cursor:pointer}
+  .chrow .cn{width:26px;height:26px;flex:0 0 26px;border-radius:8px;background:#eaf1ff;color:var(--accent);
+    font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .chrow .ct{flex:1;font-size:13.5px;font-weight:700;line-height:1.35}
+  .chrow .cc{font-size:10.5px;color:var(--ink3);font-weight:700}
+  .backrow{display:flex;align-items:center;gap:8px;padding:2px 0 12px;cursor:pointer;color:var(--accent);
+    font-size:13px;font-weight:800}
+
+  /* ---------- frame ---------- */
+  #wrap{position:fixed;inset:0;z-index:90;display:none;flex-direction:column;background:#fff}
+  #wrap.on{display:flex}
+  #bar{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:9px 12px;
+    padding-top:max(9px,env(safe-area-inset-top));background:var(--card);border-bottom:1px solid var(--line)}
+  #bar .back{width:36px;height:36px;flex:0 0 36px;border-radius:11px;border:1px solid var(--line);
+    background:#f6f8fd;display:flex;align-items:center;justify-content:center;font-size:17px;cursor:pointer}
+  #bar .nm{flex:1;font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #bar .tag{font-size:10px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;
+    color:var(--accent);background:#e8f0ff;border-radius:7px;padding:4px 8px}
+  #frame{flex:1 1 auto;width:100%;border:0;background:#fff;display:block}
+  #loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    background:#fff;z-index:2;font-size:13px;color:var(--ink2)}
+  #loading.off{display:none}
+  .spin{width:26px;height:26px;border-radius:50%;border:3px solid #d8e6ff;border-top-color:var(--accent);
+    animation:spin .8s linear infinite;margin-right:10px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<div id="splash">
+  <div class="poster"></div>
+  <video id="intro" muted playsinline preload="auto" poster="media/splash.jpg" src="media/splash.mp4"></video>
+  <button class="skip" id="skip">Chhodein &rsaquo;</button>
+</div>
+
+<div id="home">
+  <div class="top">
+    <div class="mark"><img src="icons/icon-192.png" alt="Bigication"></div>
+    <div class="ttl"><b>Bigication</b><span>Class 12 Board Prep</span></div>
+    <div class="switch" id="switch">
+      <button data-s="hi" class="on">हिंदी</button>
+      <button data-s="en">English</button>
+    </div>
+  </div>
+
+  <div class="hero rise">
+    <div class="hi">Namaste</div>
+    <h1 id="heroTitle">हिंदी · दिगंत भाग 2</h1>
+    <div class="meta" id="heroMeta">29 अध्याय · 552 प्रश्न</div>
+    <button class="cta" id="startBtn">
+      <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>
+      Practice shuru karo
+    </button>
+  </div>
+
+  <button class="install" id="install">App ko phone me install karein</button>
+
+  <div id="sections"></div>
+
+  <div class="foot">Bigication · Bihar Board Class 12<br>Hindi (Digant 2) + English (Rainbow 2)</div>
+</div>
+
+<div id="sheet">
+  <div class="sheet-card" id="sheetCard"></div>
+</div>
+
+<div id="wrap">
+  <div id="bar">
+    <button class="back" id="back">&#8592;</button>
+    <div class="nm" id="barName">Practice</div>
+    <div class="tag" id="barTag">हिंदी</div>
+  </div>
+  <div style="position:relative;flex:1 1 auto;display:flex;min-height:0">
+    <div id="loading"><span class="spin"></span>App khul raha hai…</div>
+    <iframe id="frame" title="app"></iframe>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var I = {
+    notes:'<svg viewBox="0 0 24 24"><path d="M5 4.6A1.6 1.6 0 0 1 6.6 3H19v18H6.6A1.6 1.6 0 0 1 5 19.4z"/><path d="M9 3v18"/></svg>',
+    pen:'<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M14.5 6.5l3 3"/></svg>',
+    file:'<svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M9.5 12.5h5M9.5 16h5"/></svg>',
+    lines:'<svg viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h10"/></svg>',
+    check:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.6 2.6L16 9.6"/></svg>',
+    q:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.7 9.6a2.4 2.4 0 1 1 3.3 2.2c-.7.3-1 .9-1 1.6v.2"/><circle cx="12" cy="17" r=".9"/></svg>',
+    list:'<svg viewBox="0 0 24 24"><path d="M8.5 7h11M8.5 12h11M8.5 17h11"/><circle cx="4.6" cy="7" r="1"/><circle cx="4.6" cy="12" r="1"/><circle cx="4.6" cy="17" r="1"/></svg>',
+    arrow:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 12h6M12.6 9.2l2.8 2.8-2.8 2.8"/></svg>',
+    refresh:'<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4.2v4.6h-4.6"/></svg>',
+    bookopen:'<svg viewBox="0 0 24 24"><path d="M12 7.6C10 5.9 7.4 5.3 4 5.5v12c3.4-.2 6 .4 8 2.1 2-1.7 4.6-2.3 8-2.1v-12c-3.4-.2-6 .4-8 2.1z"/><path d="M12 7.6v12"/></svg>'
+  };
+
+  var DATA = {
+    hi: {
+      title: 'हिंदी · दिगंत भाग 2', meta: '29 अध्याय · 552 प्रश्न',
+      sections: [
+        { h:'Padhai', items:[
+          { label:'नोट्स', ic:'notes', nm:'नोट्स', sb:'अध्याय-वार PDF' },
+          { label:'लेखक परिचय', ic:'pen', nm:'लेखक परिचय', sb:'कार्ड · स्लाइड · तिथि' },
+          { label:'लंबे प्रश्न', ic:'file', nm:'लंबे प्रश्न', sb:'पाठ के अनुसार' },
+          { label:'व्याकरण', ic:'lines', nm:'व्याकरण', sb:'टॉपिक चुनकर प्रैक्टिस' }
+        ]},
+        { h:'Practice', items:[
+          { label:'See My Result', ic:'check', nm:'See My Result', sb:'स्कोर और पूरा रिव्यू' },
+          { label:'Explanations', ic:'q', nm:'Explanations', sb:'सभी उत्तर, साथ में' },
+          { label:'All Questions', ic:'list', nm:'All Questions', sb:'किसी भी सवाल पर जाएँ' },
+          { label:'First Unanswered', ic:'arrow', nm:'First Unanswered', sb:'जहाँ छोड़ा था वहीं से' },
+          { label:'Restart', ic:'refresh', nm:'Restart', sb:'विकल्प फिर मिलाएँ' }
+        ]}
+      ]
+    },
+    en: {
+      title: 'English · Rainbow Part 2', meta: '21 chapters · 621 questions',
+      sections: [
+        { h:'Study', items:[
+          { label:'Notes', ic:'notes', nm:'Notes', sb:'Chapter-wise PDF' },
+          { label:'Authors', ic:'pen', nm:'Authors', sb:'Cards · Slides · Dates' },
+          { label:'Long Questions', ic:'file', nm:'Long Questions', sb:'Chapter wise' },
+          { label:'Grammar', ic:'lines', nm:'Grammar', sb:'Topic-wise practice' },
+          { label:'Chapter Summaries', ic:'bookopen', nm:'Chapter Summaries', sb:'Read · remember' }
+        ]},
+        { h:'Practice', items:[
+          { label:'See My Result', ic:'check', nm:'See My Result', sb:'Score + full review' },
+          { label:'Explanations', ic:'q', nm:'Explanations', sb:'All answers, side by side' },
+          { label:'All Questions', ic:'list', nm:'All Questions', sb:'Jump to any number' },
+          { label:'First Unanswered', ic:'arrow', nm:'First Unanswered', sb:'Continue where you left' },
+          { label:'Restart', ic:'refresh', nm:'Restart', sb:'Reshuffle options' }
+        ]}
+      ]
+    }
+  };
+
+  var splash=document.getElementById('splash'), video=document.getElementById('intro');
+  var home=document.getElementById('home'), sectionsEl=document.getElementById('sections');
+  var sheet=document.getElementById('sheet'), sheetCard=document.getElementById('sheetCard');
+  var wrap=document.getElementById('wrap'), frame=document.getElementById('frame');
+  var loading=document.getElementById('loading'), barName=document.getElementById('barName'), barTag=document.getElementById('barTag');
+
+  var subj='hi', loaded=null, ready=false, queue=[], opened=false;
+
+  /* ---------- splash ---------- */
+  var seen=false; try{ seen = localStorage.getItem('bg_seen')==='1'; }catch(e){}
+  try{ if (seen) video.currentTime = 4.4; }catch(e){}
+
+  function enterHome(){
+    if (opened) return; opened=true;
+    try{ localStorage.setItem('bg_seen','1'); }catch(e){}
+    try{ video.pause(); }catch(e){}
+    splash.classList.add('out');
+    setTimeout(function(){ splash.style.display='none'; },460);
+    home.classList.add('on');
+    render();
+  }
+  video.addEventListener('ended', enterHome);
+  video.addEventListener('error', function(){ setTimeout(enterHome,1200); });
+  splash.addEventListener('click', enterHome);
+  document.getElementById('skip').addEventListener('click', function(e){ e.stopPropagation(); enterHome(); });
+  setTimeout(function(){ if(!opened) enterHome(); }, 9500);
+  var pr = video.play(); if (pr && pr.catch) pr.catch(function(){});
+
+  /* ---------- home ---------- */
+  function render(){
+    var d = DATA[subj];
+    document.getElementById('heroTitle').textContent = d.title;
+    document.getElementById('heroMeta').textContent = d.meta;
+    sectionsEl.innerHTML='';
+    d.sections.forEach(function(sec, si){
+      var wrapEl=document.createElement('div');
+      wrapEl.className='sec rise'; wrapEl.style.animationDelay=(si*60)+'ms';
+      var h=document.createElement('h2'); h.textContent=sec.h; wrapEl.appendChild(h);
+      var g=document.createElement('div'); g.className='grid';
+      sec.items.forEach(function(t){
+        var b=document.createElement('button'); b.className='tile'; b.type='button';
+        b.innerHTML='<span class="ic">'+(I[t.ic]||'')+'</span><span class="nm">'+t.nm+'</span><span class="sb">'+t.sb+'</span>';
+        b.addEventListener('click', function(){ openTile(t); });
+        g.appendChild(b);
+      });
+      wrapEl.appendChild(g); sectionsEl.appendChild(wrapEl);
+    });
+  }
+
+  document.getElementById('switch').addEventListener('click', function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    var s=b.getAttribute('data-s'); if(s===subj) return;
+    subj=s;
+    var bs=this.querySelectorAll('button');
+    for(var i=0;i<bs.length;i++) bs[i].classList.toggle('on', bs[i].getAttribute('data-s')===s);
+    render();
+  });
+
+  /* ---------- embedded app ---------- */
+  function ensure(){
+    if (loaded===subj) return;
+    loaded=subj; ready=false; queue=[];
+    loading.classList.remove('off');
+    frame.src = subj + '.html';
+  }
+  function send(msg){
+    if (!ready){ queue.push(msg); return; }
+    try{ frame.contentWindow.postMessage(msg,'*'); }catch(e){}
+  }
+  function openFrame(name){
+    barName.textContent=name;
+    barTag.textContent = subj==='hi'?'हिंदी':'ENGLISH';
+    wrap.classList.add('on');
+    ensure();
+  }
+  function openTile(t){
+    openFrame(t.nm);
+    send({cmd:'tile', label:t.label});
+  }
+
+  window.addEventListener('message', function(e){
+    var d=e.data||{};
+    if (d.cmd==='ready'){
+      ready=true; loading.classList.add('off');
+      var q=queue; queue=[];
+      q.forEach(function(m){ try{ frame.contentWindow.postMessage(m,'*'); }catch(err){} });
+    } else if (d.cmd==='chapterList'){
+      renderChapters(d.list||[]);
+    } else if (d.cmd==='home'){
+      wrap.classList.remove('on');
+    }
+  });
+
+  function closeFrame(){ wrap.classList.remove('on'); }
+  document.getElementById('back').addEventListener('click', closeFrame);
+  document.addEventListener('keydown', function(e){
+    if (e.key==='Escape'){
+      if (wrap.classList.contains('on')) closeFrame();
+      else if (sheet.classList.contains('on')) closeSheet();
+    }
+  });
+
+  /* ---------- practice sheet ---------- */
+  function openSheet(){
+    sheet.classList.add('on');
+    sheetCard.innerHTML =
+      '<div class="grab"></div>' +
+      '<p class="sh-t">Kya karna hai?</p>' +
+      '<p class="sh-s">Pehle batao, phir practice shuru karenge</p>' +
+      '<button class="opt" data-a="chapter"><span class="oi">' + I.bookopen + '</span>' +
+        '<span><b>Chapter-wise practice</b><i>Chapter chun kar uske sawaal lagao</i></span></button>' +
+      '<button class="opt" data-a="author"><span class="oi">' + I.pen + '</span>' +
+        '<span><b>Lekhak / Writer</b><i>Lekhak ke baare me cards, slides, tithi</i></span></button>' +
+      '<button class="opt" data-a="notes"><span class="oi">' + I.notes + '</span>' +
+        '<span><b>Notes padho</b><i>Chapter ki PDF notes</i></span></button>' +
+      '<button class="opt" data-a="resume"><span class="oi">' + I.arrow + '</span>' +
+        '<span><b>Wahin se shuru karo</b><i>Jahan pichhli baar chhoda tha</i></span></button>';
+    sheetCard.querySelectorAll('.opt').forEach(function(b){
+      b.addEventListener('click', function(){ pickAction(b.getAttribute('data-a')); });
+    });
+  }
+  function closeSheet(){ sheet.classList.remove('on'); }
+
+  function pickAction(a){
+    if (a==='chapter'){
+      sheetCard.innerHTML = '<div class="grab"></div>' +
+        '<div class="backrow" id="bk">&#8592; Wapas</div>' +
+        '<p class="sh-t">Kaunsa chapter?</p>' +
+        '<p class="sh-s">Chapter chuno, sawaal shuru ho jaayenge</p>' +
+        '<div id="chList"><div class="sh-s">List aa rahi hai…</div></div>';
+      document.getElementById('bk').addEventListener('click', openSheet);
+      ensure();
+      if (ready) send({cmd:'chapters'}); else queue.push({cmd:'chapters'});
+      return;
+    }
+    if (a==='author'){ closeSheet(); openFrame('Lekhak'); send({cmd:'authors'}); return; }
+    if (a==='notes'){ closeSheet(); openFrame('Notes'); send({cmd:'tile', label: subj==='hi'?'नोट्स':'Notes'}); return; }
+    if (a==='resume'){ closeSheet(); openFrame('Continue'); send({cmd:'tile', label:'First Unanswered'}); return; }
+  }
+
+  function renderChapters(list){
+    var box=document.getElementById('chList'); if(!box) return;
+    if (!list.length){ box.innerHTML='<p class="sh-s">List nahi mili</p>'; return; }
+    box.innerHTML='';
+    list.forEach(function(c){
+      var b=document.createElement('button'); b.className='chrow'; b.type='button';
+      b.innerHTML='<span class="cn">'+(c.i+1)+'</span><span class="ct">'+c.n+'</span><span class="cc">'+c.c+'</span>';
+      b.addEventListener('click', function(){
+        closeSheet();
+        openFrame(c.n);
+        send({cmd:'chapter', index:c.i});
+      });
+      box.appendChild(b);
+    });
+  }
+
+  document.getElementById('startBtn').addEventListener('click', openSheet);
+  sheet.addEventListener('click', function(e){ if (e.target===sheet) closeSheet(); });
+
+  /* ---------- install ---------- */
+  var deferred=null, installBtn=document.getElementById('install');
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault(); deferred=e; installBtn.classList.add('on');
+  });
+  installBtn.addEventListener('click', function(){
+    if(!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function(){ deferred=null; installBtn.classList.remove('on'); });
+  });
+
+  /* ---------- service worker ---------- */
+  if ('serviceWorker' in navigator){
+    window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+  }
+
+  /* ---------- hide hosting badge ---------- */
+  (function(){
+    var W=['Powered by Netlify','Powered by Vercel','Made with Netlify'];
+    function kill(){
+      if(!document.body) return;
+      var els=document.body.querySelectorAll('a,div,span,button,p');
+      for(var i=0;i<els.length;i++){
+        var el=els[i]; if(el.getAttribute('data-bgk')) continue;
+        var t=(el.textContent||'').replace(/\s+/g,' ').trim();
+        if(W.indexOf(t)<0) continue;
+        el.setAttribute('data-bgk','1');
+        var n=el;
+        for(var k=0;k<2;k++){ if(n.parentElement && n.parentElement!==document.body) n=n.parentElement; }
+        n.style.setProperty('display','none','important');
+      }
+    }
+    function boot(){ kill(); setInterval(kill,1000); try{ new MutationObserver(kill).observe(document.body,{childList:true,subtree:true}); }catch(e){} }
+    if (document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+  })();
+
+  render();
+})();
+</script>
+</body>
+</html>
